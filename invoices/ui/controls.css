@@ -1,0 +1,61 @@
+/* Fractal Core: Select + Dropdown, Multiselect and attachment states. */
+.fractal-select{position:relative;min-width:0}
+.invoice-select{display:grid;gap:8px}
+.invoice-select>b{font-size:16px;line-height:20px}
+.fractal-trigger{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:0 11px;text-align:left;border:1px solid var(--border);border-radius:8px;font-size:16px;line-height:20px;background:#fff;cursor:pointer}
+.fractal-trigger:hover{filter:none;border-color:var(--text-secondary)}
+.fractal-trigger:focus-visible,.fractal-trigger[aria-expanded=true]{outline:2px solid var(--accent);outline-offset:-1px}
+.fractal-trigger img,.fractal-option img{flex:none;display:block}
+.fractal-trigger[aria-expanded=true]>img:last-child{transform:rotate(180deg)}
+.fractal-value{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fractal-value.placeholder{color:var(--text-secondary)}
+.fractal-menu{position:absolute;z-index:10;inset:calc(100% + 4px) 0 auto;background:#fff;padding:8px 0;border-radius:8px;box-shadow:var(--shadow-large);max-height:min(424px,50dvh);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#1e222e29 transparent}
+.fractal-search{display:flex!important;align-items:center;position:relative;margin:0 12px 4px!important}
+.fractal-search img{position:absolute;left:9px;z-index:1;pointer-events:none}
+#bill .fractal-search input:not([type=file]){margin:0!important;height:32px;min-height:32px;font-size:14px;padding-left:32px}
+.fractal-group{padding:8px 12px 4px;font-size:12px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted)}
+.fractal-option{display:block;text-align:left;width:100%;padding:8px 12px;color:var(--text-primary);font-size:14px;line-height:20px;cursor:pointer;min-height:36px;background:none}
+.fractal-option small,.fractal-option .fractal-aside{color:var(--text-muted);font-weight:400}
+#bill .fractal-option small{font-size:12px;line-height:16px}
+.fractal-option-main{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.fractal-aside{text-align:right;white-space:nowrap}
+.fractal-option.current,.fractal-option:hover,.fractal-option:focus-within{background:#eaecf4;filter:none}
+.fractal-option:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.fractal-option.fractal-action{color:var(--accent)}
+.fractal-no-results{color:var(--text-secondary);padding:8px 12px;font-size:14px}
+.cat-vat .fractal-trigger{min-height:32px;font-size:14px;line-height:20px;border-radius:6px}
+.cat-vat .fractal-menu{padding-block:4px}
+.cat-vat label.fractal-option{display:flex;align-items:center;gap:8px;color:var(--text-primary)}
+.cat-vat label.fractal-option .cat-check{margin:0}
+.invoice-sign-grid{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr)) 24px;gap:16px}
+#bill .card:has(>.invoice-sign-grid) > .link{display:flex;width:max-content;line-height:16px}
+.invoice-sign-file>span{display:block;color:var(--text-secondary);font-size:16px;line-height:20px}
+#bill .invoice-sign-file .upload-control{width:100%;text-align:left;font-size:14px}
+.invoice-file-slot{min-width:0;position:relative}
+.invoice-file-slot .invoice-file-status{margin-top:4px;font-size:12px;line-height:16px;color:var(--text-secondary)}
+.invoice-file-slot.has-error .invoice-file-status{color:#c23525}
+.invoice-file-slot.has-error .upload-control,.invoice-file-slot.has-error .invoice-file-picked,.invoice-file-slot.has-error .invoice-brand-file{border-color:#dd7d71}
+.invoice-file-picked{display:flex;align-items:center;gap:8px;height:40px;margin-top:8px;padding:0 8px 0 4px;border:1px solid var(--border);border-radius:8px;font-size:14px}
+.invoice-file-icon{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:4px;cursor:pointer}
+.invoice-file-icon:hover{background:#1e222e0a;filter:none}
+.invoice-file-icon img{display:block}
+.invoice-file-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.invoice-file-name small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.invoice-signer-remove{margin-top:36px}
+.invoice-file-thumb{display:grid;place-items:center;flex:none;width:64px;height:32px;background:var(--bg-secondary);border-radius:4px;overflow:hidden}
+.invoice-file-image{display:block;width:100%;height:100%;object-fit:contain}
+.invoice-brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}
+.invoice-brand-file{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:12px;min-height:90px;font-size:14px;line-height:20px}
+.invoice-brand-file .invoice-file-thumb{width:64px;height:64px;border-radius:8px}
+.invoice-brand-file .invoice-file-image{max-width:52px;max-height:52px}
+.invoice-brand-file .invoice-file-name small{margin-top:4px;font-size:12px;line-height:16px;color:var(--text-muted)}
+.invoice-file-replace{flex:none;white-space:nowrap}
+@media(max-width:680px){
+  .invoice-sign-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
+  .invoice-sign-grid .invoice-file-slot{grid-column:1/-1}
+  .invoice-sign-grid:has(.invoice-signer-remove) .invoice-file-slot{grid-column:1/-1;margin-inline-end:32px}
+  .invoice-signer-remove{grid-row:2;grid-column:2;justify-self:end;margin-top:36px}
+  .invoice-brand-grid{grid-template-columns:1fr}
+  .fractal-aside{white-space:normal;min-width:60px;overflow-wrap:anywhere}
+  .fractal-option-main>span:first-child{overflow-wrap:anywhere}
+}
