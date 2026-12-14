@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="16/Status/question16">
+<g id="Vector">
+<path d="M8.46836 9.06055C8.41953 9.38281 8.25352 9.58301 7.92148 9.58301C7.55039 9.58301 7.34531 9.31934 7.34531 8.96289V8.87012C7.34531 8.26465 7.64805 7.86426 8.2584 7.50293C8.86387 7.13672 9.06894 6.86816 9.06894 6.39941C9.06894 5.86719 8.65391 5.49609 8.05332 5.49609C7.51133 5.49609 7.15 5.76465 6.99375 6.25781C6.88633 6.56055 6.70566 6.68262 6.43711 6.68262C6.1002 6.68262 5.9 6.47754 5.9 6.15039C5.9 5.94043 5.94395 5.75977 6.03672 5.57422C6.33945 4.91016 7.10117 4.5 8.10703 4.5C9.43027 4.5 10.3385 5.25195 10.3385 6.35547C10.3385 7.10254 9.96738 7.61523 9.30332 8.01074C8.66367 8.38184 8.50742 8.61621 8.46836 9.06055Z" fill="url(#paint0_linear_0_1796)"/>
+<path d="M8.63926 11.2703C8.63926 11.656 8.32676 11.9636 7.93125 11.9636C7.53574 11.9636 7.21836 11.656 7.21836 11.2703C7.21836 10.8845 7.53574 10.5818 7.93125 10.5818C8.32676 10.5818 8.63926 10.8845 8.63926 11.2703Z" fill="url(#paint1_linear_0_1796)"/>
+<path d="M8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15ZM13.75 8C13.75 11.1756 11.1756 13.75 8 13.75C4.82436 13.75 2.25 11.1756 2.25 8C2.25 4.82436 4.82436 2.25 8 2.25C11.1756 2.25 13.75 4.82436 13.75 8Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint2_linear_0_1796)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1796" x1="1" y1="15" x2="15" y2="1" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3B61E0"/>
+<stop offset="1" stop-color="#7E9CFF"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_1796" x1="1" y1="15" x2="15" y2="1" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3B61E0"/>
+<stop offset="1" stop-color="#7E9CFF"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_1796" x1="1" y1="15" x2="15" y2="1" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3B61E0"/>
+<stop offset="1" stop-color="#7E9CFF"/>
+</linearGradient>
+</defs>
+</svg>
