@@ -34,19 +34,24 @@ dr.addEventListener('close',()=>{
 function catalogFilters(){
   const x=catalogState.draft;
   const display=x.vat.length?x.vat.map(v=>v===0?'Без НДС':v+'%').join(', '):'Выберите НДС';
-  const options=[22,20,10,7,5,0].map(v=>'<label><input type="checkbox" '+(x.vat.includes(v)?'checked ':'')+'onchange="setCatalogVat('+v+',this.checked)">'+(v===0?'Без НДС':v+'%')+'</label>').join('');
-  return '<div class="cat-filter"><div class="cat-filter-row"><span>НДС</span><div class="cat-vat"><div class="cat-vat-field">'+catalogImage('search-vat')+(x.vat.length?'<span class="cat-chip" id="cat-vat-chip"><span id="cat-vat-label">'+esc(display)+'</span>'+catalogIconButton('Очистить НДС','chip-x','clearDraftVat()')+'</span>':'<span id="cat-vat-label">'+esc(display)+'</span>')+catalogIconButton('Выбрать НДС','fold','toggleCatalogVat()','cat-vat-arrow')+'</div><div id="cat-vat-options" hidden>'+options+'</div></div></div><div class="cat-filter-row"><span>Цена</span><div class="cat-price"><input aria-label="Цена от" inputmode="decimal" placeholder="0,00" value="'+esc(x.min)+'" oninput="catalogState.draft.min=this.value"><span>—</span><input aria-label="Цена до" inputmode="decimal" placeholder="До" value="'+esc(x.max)+'" oninput="catalogState.draft.max=this.value"></div></div><button type="button" class="pri cat-apply-filter" onclick="applyCatalogFilters()">Применить</button></div>';
+  const options=[22,20,10,7,5,0].map(v=>'<label class="fractal-option"><input class="cat-check" type="checkbox" '+(x.vat.includes(v)?'checked ':'')+'onchange="setCatalogVat('+v+',this.checked)">'+(v===0?'Без НДС':v+'%')+'</label>').join('');
+  const value=x.vat.length?'<span class="cat-chip">'+esc(display)+'</span>':esc(display);
+  const dropdown=fractalSelect('Выбрать НДС',value,options+(x.vat.length?'<button type="button" class="fractal-option fractal-action" onclick="clearDraftVat()">Сбросить выбор</button>':''),'vat-filter','','',!x.vat.length);
+  return '<div class="cat-filter"><div class="cat-filter-row"><span>НДС</span><div class="cat-vat">'+dropdown+'</div></div><div class="cat-filter-row"><span>Цена</span><div class="cat-price"><input aria-label="Цена от" inputmode="decimal" placeholder="0,00" value="'+esc(x.min)+'" oninput="catalogState.draft.min=this.value"><span>—</span><input aria-label="Цена до" inputmode="decimal" placeholder="До" value="'+esc(x.max)+'" oninput="catalogState.draft.max=this.value"></div></div><button type="button" class="pri cat-apply-filter" onclick="applyCatalogFilters()">Применить</button></div>';
 }
-function toggleCatalogVat(){const el=document.getElementById('cat-vat-options');el.hidden=!el.hidden}
+function refreshCatalogVat(index){
+  document.querySelector('.cat-filter').outerHTML=catalogFilters();
+  const trigger=document.querySelector('.cat-vat .fractal-trigger');
+  if(index==null){trigger.focus();return}
+  toggleFractal(trigger);
+  document.querySelectorAll('.cat-vat .cat-check')[index]?.focus();
+}
 function setCatalogVat(v,on){
   const x=catalogState.draft;
   x.vat=on?[...new Set([...x.vat,v])]:x.vat.filter(k=>k!==v);
-  const holder=document.querySelector('.cat-filter');
-  holder.outerHTML=catalogFilters();
-  const opts=document.getElementById('cat-vat-options');opts.hidden=false;
-  opts.querySelector('label:nth-child('+([22,20,10,7,5,0].indexOf(v)+1)+') input')?.focus();
+  refreshCatalogVat([22,20,10,7,5,0].indexOf(v));
 }
-function clearDraftVat(){catalogState.draft.vat=[];document.querySelector('.cat-filter').outerHTML=catalogFilters()}
+function clearDraftVat(){catalogState.draft.vat=[];refreshCatalogVat(null)}
 function catalogChips(){
   const f=catalogState.applied;
   const chip=(label,key)=>'<span class="cat-chip">'+esc(label)+catalogIconButton('Сбросить '+(key==='vat'?'НДС':'цену'),'chip-x',"clearCatalogFilter('"+key+"')")+'</span>';
@@ -121,11 +126,11 @@ function editGood(i){
   const v=data.goods[i]||{id:uid(),name:'',price:'',unit:'шт.',vat:22};
   catalogEditor={...v,i};
   const unitOptions=[...new Set(['шт.','усл. ед.','упак.','кг','м','л',v.unit])].filter(Boolean);
-  const units=unitOptions.map(u=>'<option '+(v.unit===u?'selected ':'')+'value="'+esc(u)+'">'+esc(u)+'</option>').join('');
-  const vat=[22,20,10,7,5,0].map(x=>'<option value="'+x+'" '+(+v.vat===x?'selected':'')+'>'+(x?'В том числе '+x+'%':'Без НДС')+'</option>').join('');
-  const field=(label,control)=>'<label class="cat-editor-field">'+label+control+'</label>';
-  const select=(name,opts)=>'<span class="cat-editor-select"><select name="'+name+'">'+opts+'</select>'+catalogImage('select')+'</span>';
-  const body='<form id="cat-editor" class="cat-editor" onsubmit="saveGood(event)">'+field('Наименование товара или услуги','<input name="name" required value="'+esc(v.name)+'">')+field('Цена за единицу, с НДС','<input name="price" inputmode="decimal" required value="'+(v.price===''?'':esc(catalogRub(v.price)))+'">')+'<div class="cat-editor-row">'+field('Единица измерения',select('unit',units))+field('НДС',select('vat',vat))+'</div>'+(i<0?'':'<button class="link" type="button" onclick="deleteGood()">'+catalogImage('delete')+'Удалить из справочника</button>')+'</form>';
+  const units=unitOptions.map(u=>({value:u,label:u,selected:v.unit===u}));
+  const vat=[22,20,10,7,5,0].map(x=>({value:x,label:x?'В том числе '+x+'%':'Без НДС',selected:+v.vat===x}));
+  const field=(label,control)=>'<div class="cat-editor-field"><span>'+label+'</span>'+control+'</div>';
+  const select=fractalEditorSelect;
+  const body='<form id="cat-editor" class="cat-editor" onsubmit="saveGood(event)">'+field('Наименование товара или услуги','<input aria-label="Наименование товара или услуги" name="name" required value="'+esc(v.name)+'">')+field('Цена за единицу, с НДС','<input aria-label="Цена за единицу, с НДС" name="price" inputmode="decimal" required value="'+(v.price===''?'':esc(catalogRub(v.price)))+'">')+'<div class="cat-editor-row">'+field('Единица измерения',select('unit',units))+field('НДС',select('vat',vat))+'</div>'+(i<0?'':'<button class="link" type="button" onclick="deleteGood()">'+catalogImage('delete')+'Удалить из справочника</button>')+'</form>';
   catalogPanel(i<0?'Новая позиция':'Редактирование позиции',body,B('Отменить','returnCatalog()')+'<button type="submit" class="pri" form="cat-editor">'+(i<0?'Создать':'Сохранить')+'</button>',true);
 }
 function returnCatalog(){catalogEditor=null;renderCatalog()}
@@ -161,15 +166,3 @@ function invoiceCatalogSummary(doc){
   const rows=doc.items.map(v=>'<tr><td>'+esc(v.name)+'</td><td>'+esc(v.qty)+' '+esc(v.unit)+'</td><td>'+money(v.price)+'</td><td>'+ (v.vat?esc(v.vat)+'%':'Без НДС')+'</td><td>'+money(v.price*v.qty)+'</td></tr>').join('');
   return '<div class="invoice-catalog-table"><table><thead><tr><th>Наименование</th><th>Количество</th><th>Цена за ед.</th><th>НДС</th><th>Сумма</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="invoice-catalog-total"><b>Итого: '+money(total(doc))+'</b><small>в т. ч. НДС: '+money(tax(doc))+'</small></div>';
 }
-dr.addEventListener('pointerdown',event=>{
-  const options=document.getElementById('cat-vat-options');
-  if(options&&!event.target.closest('.cat-vat'))options.hidden=true;
-});
-dr.addEventListener('keydown',event=>{
-  const options=document.getElementById('cat-vat-options');
-  if(event.key==='Escape'&&options&&!options.hidden){
-    event.preventDefault();
-    options.hidden=true;
-    dr.querySelector('.cat-vat-arrow')?.focus();
-  }
-});
